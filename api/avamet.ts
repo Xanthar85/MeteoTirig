@@ -1,4 +1,4 @@
-import type { VercelRequest, VercelResponse } from '@vercel/node';
+import { VercelRequest, VercelResponse } from '@vercel/node';
 import * as cheerio from 'cheerio';
 
 const AVAMET_URL = 'https://www.avamet.org/mxo_i.php?id=c02m111e02';
@@ -31,26 +31,41 @@ export default async function handler(_req: VercelRequest, res: VercelResponse) 
     const html = await response.text();
     const $ = cheerio.load(html);
 
-    const currentTemp = extractNumber($('.temp, .temperatura, #temp, .t_act').first().text() || $('#valor_temp').text());
-    const humidity = extractNumber($('.hum, .humitat, #hum').first().text());
-    const windSpeed = extractNumber($('.vent, .viento, #vent').first().text());
-    const rain = extractNumber($('.prec, .lluvia, #prec').first().text());
-    const pressure = extractNumber($('.press, .presion, #press').first().text());
+    const temp = extractNumber($('#temp_mit').text() || $('#temp').text());
+    const tempMax = extractNumber($('#temp_max').text());
+    const tempMin = extractNumber($('#temp_min').text());
+    const humedad = extractNumber($('#hrel').text() || $('#hum').text());
+    const presion = extractNumber($('#pres').text());
+
+    const ventText = ($('#vent').first().text() || $('#vel').text()).replace(/\s+/g, ' ').trim();
+    const viento = extractNumber(ventText);
+    const dirMatch = ventText.match(/km\/h\s*([A-Z]{1,3})/i) || $('#dir').text().trim().match(/^([A-Z]{1,3})$/i);
+    const direccion = dirMatch ? dirMatch[1].toUpperCase() : 'N/D';
+
+    const precText = $('#prec').first().text() || $('#lluvia').text();
+    const lluvia = extractNumber(precText);
+
+    const actualizado = $('#hora').text().trim() || 'N/D';
+
+    res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate');
 
     return res.status(200).json({
-      station: 'Tírig',
-      code: 'c02m111e02',
-      temperature: currentTemp,
-      humidity,
-      windSpeed,
-      rain,
-      pressure,
-      updatedAt: new Date().toISOString(),
+      temp,
+      temperatura: temp,
+      humedad,
+      viento,
+      direccion,
+      lluvia,
+      presion,
+      tempMax,
+      tempMin,
+      actualizado,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Error desconocido';
     return res.status(500).json({
-      error: 'Error interno en la API de AVAMET',
-      details: error.message,
+      error: 'Error fatal en la función',
+      message,
     });
   }
 }
