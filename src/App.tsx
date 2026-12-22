@@ -7,14 +7,18 @@ const TABS = ['inicio', 'prevision'] as const
 type Tab = (typeof TABS)[number]
 
 const FOTOS = [
-  '/assets/tirig/tirig-001.jpg',
-  '/assets/tirig/tirig-002.jpg',
-  '/assets/tirig/tirig-003.jpg',
-  '/assets/tirig/tirig-004.jpg',
-  '/assets/tirig/tirig-005.jpg',
-  '/assets/tirig/tirig-006.jpg',
-  '/assets/tirig/tirig-007.jpg',
-  '/assets/tirig/tirig-008.jpg'
+  '/fotos/Tirig.jpg',
+  '/fotos/Tirig_2.jpg',
+  '/fotos/Tirig_3.jpg',
+  '/fotos/Tirig_4.jpg',
+  '/fotos/Tirig_5.jpg',
+  '/fotos/Tirig_6.jpg',
+  '/fotos/Tirig_7.jpg',
+  '/fotos/Museu_de_la_Valltorta_3.jpg',
+  '/fotos/Museu_de_la_Valltorta_4.jpg',
+  '/fotos/Museu_de_la_Valltorta_5.jpg',
+  '/fotos/Museu_de_la_Valltorta_6.jpg',
+  '/fotos/Parque_Cultural_de_la_Valltorta-Gassulla.jpg'
 ]
 
 export default function App() {
@@ -130,9 +134,9 @@ export default function App() {
           <p style={{ fontSize: '0.9rem', opacity: 0.8 }}>Tírig</p>
 
           <div style={{ display: 'flex', justifyContent: 'center', marginTop: '20px', position: 'relative', zIndex: 2, pointerEvents: 'auto' }}>
-            <a 
-              href="https://ko-fi.com/xanthar" 
-              target="_blank" 
+            <a
+              href="https://ko-fi.com/xanthar"
+              target="_blank"
               rel="noopener noreferrer"
               style={{
                 display: 'inline-flex',
@@ -155,15 +159,15 @@ export default function App() {
               ☕ Apoya a MeteoTírig
             </a>
           </div>
-          
-          <button 
-            onClick={compartirApp} 
-            style={{ 
-              position: 'absolute', 
-              top: '0', 
-              right: '0', 
-              background: 'transparent', 
-              border: 'none', 
+
+          <button
+            onClick={compartirApp}
+            style={{
+              position: 'absolute',
+              top: '0',
+              right: '0',
+              background: 'transparent',
+              border: 'none',
               cursor: 'pointer',
               padding: '5px'
             }}
