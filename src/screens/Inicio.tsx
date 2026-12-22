@@ -284,7 +284,7 @@ export default function Inicio() {
       </div>
       
       <p style={{ fontSize: '0.72rem', opacity: 0.65, textAlign: 'center', marginTop: '8px', lineHeight: 1.4 }}>
-        Actualizado: {datos.actualizado} · Fuente: AVAMET (Vinaròs) · Open-Meteo · AEMET
+        Actualizado: {datos.actualizado} · Fuente: AVAMET (Tírig) · Open-Meteo · AEMET
       </p>
     </div>
   )
