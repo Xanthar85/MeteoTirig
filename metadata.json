@@ -1,0 +1,8 @@
+{
+  "name": "MeteoTirig",
+  "description": "App meteorológica local para Tírig.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
