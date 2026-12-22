@@ -7,19 +7,19 @@ const TABS = ['inicio', 'prevision'] as const
 type Tab = (typeof TABS)[number]
 
 const FOTOS = [
-  '/assets/calig/calig-001.jpg',
-  '/assets/calig/calig-002.jpg',
-  '/assets/calig/calig-003.jpg',
-  '/assets/calig/calig-004.jpg',
-  '/assets/calig/calig-005.jpg',
-  '/assets/calig/calig-006.jpg',
-  '/assets/calig/calig-007.jpg',
-  '/assets/calig/calig-008.jpg'
+  '/assets/tirig/tirig-001.jpg',
+  '/assets/tirig/tirig-002.jpg',
+  '/assets/tirig/tirig-003.jpg',
+  '/assets/tirig/tirig-004.jpg',
+  '/assets/tirig/tirig-005.jpg',
+  '/assets/tirig/tirig-006.jpg',
+  '/assets/tirig/tirig-007.jpg',
+  '/assets/tirig/tirig-008.jpg'
 ]
 
 export default function App() {
   const [tab, setTab] = useState<Tab>(() => {
-    const guardado = localStorage.getItem('MeteoCalig_tab')
+    const guardado = localStorage.getItem('MeteoTirig_tab')
     if (guardado === 'inicio' || guardado === 'prevision') {
       return guardado
     }
@@ -33,7 +33,7 @@ export default function App() {
   const scrollTimerRef = useRef<number | null>(null)
 
   useEffect(() => {
-    localStorage.setItem('MeteoCalig_tab', tab)
+    localStorage.setItem('MeteoTirig_tab', tab)
   }, [tab])
 
   useEffect(() => {
