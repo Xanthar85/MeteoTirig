@@ -1,7 +1,7 @@
 import { VercelRequest, VercelResponse } from '@vercel/node';
 import * as cheerio from 'cheerio';
 
-const AVAMET_URL = 'https://www.avamet.org/mxo_i.php?id=c02m111e01';
+const AVAMET_URL = 'https://www.avamet.org/mxo_i.php?id=c02m111e02';
 
 function extractNumber(text: string): string {
   const match = text.replace(/\s+/g, ' ').match(/-?\d+(?:[.,]\d+)?/);
